@@ -467,7 +467,7 @@
       function syncMediaVisibility() {
         if (!currentMediaSrc || !gifLoadedOk) {
           elMediaCircle.classList.remove('has-media');
-          elFallback.style.display = 'block';
+          elFallback.style.display = 'none';
           return;
         }
         elMediaCircle.classList.add('has-media');
