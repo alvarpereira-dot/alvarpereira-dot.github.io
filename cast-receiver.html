@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ExerciseTimer Cast Receiver</title>
+  <title>Timer de Alvar TV</title>
   <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
   <style>
     :root {
@@ -186,7 +186,7 @@
           <span class="live-dot"></span>
           <span id="live-pill-text">LIVE</span>
         </div>
-        <div class="routine-title" id="routine-title">ExerciseTimer TV</div>
+        <div class="routine-title" id="routine-title">Timer de Alvar TV</div>
       </div>
     </div>
 
@@ -552,7 +552,7 @@
         document.documentElement.style.setProperty('--card-text-muted', lightCard ? '#475569' : '#94A3B8');
         document.documentElement.style.setProperty('--border', lightCard ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.14)');
 
-        elRoutineTitle.textContent = p.routineName || p.appTitle || 'ExerciseTimer TV';
+        elRoutineTitle.textContent = p.routineName || p.appTitle || 'Timer de Alvar TV';
         handleSoundEvent(p.soundEvent);
         animStatus = p.status || 'IDLE';
 
