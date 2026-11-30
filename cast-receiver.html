@@ -26,9 +26,21 @@
     .tv-root {
       width: 100%; height: 100%; display: flex; flex-direction: column;
       justify-content: space-between; padding: 2.6vh 3.6vw; position: relative;
+      transition: background-color 0.45s ease;
+    }
+    .tv-root.web-dark-bg {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.16), transparent 44%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.12), transparent 46%),
+        #0B0F17;
     }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 2vw; z-index: 2; }
-    .brand-row { display: flex; align-items: center; gap: 1.2vw; min-width: 0; }
+    .brand-row { display: flex; align-items: center; gap: 1.1vw; min-width: 0; }
+    .brand-logo-svg {
+      width: clamp(36px, 3.8vw, 64px); height: clamp(36px, 3.8vw, 64px);
+      border-radius: 22%; flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    }
     .live-pill {
       display: inline-flex; align-items: center; gap: 0.55vw;
       padding: 0.7vh 1.2vw; border-radius: 999px;
@@ -50,9 +62,23 @@
     .state-screen { display: none; flex: 1; width: 100%; min-height: 0; }
     .state-screen.visible { display: flex; }
     .center-card {
-      margin: auto; max-width: 72vw; text-align: center; padding: 5vh 4vw;
+      margin: auto; max-width: 72vw; text-align: center; padding: 5vh 4.4vw;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-radius: 30px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+    .tv-root.web-dark-bg .center-card {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .tv-root.web-dark-bg .center-title { color: #F8FAFC; }
+    .tv-root.web-dark-bg .center-sub { color: #94A3B8; }
+    .tv-root.web-dark-bg .routine-title { color: #F8FAFC; }
+    .center-logo-wrap { display: flex; align-items: center; justify-content: center; margin-bottom: 2.6vh; }
+    .center-logo-wrap.dimmed { opacity: 0.72; }
+    .center-logo-svg {
+      width: clamp(76px, 8.8vw, 136px); height: clamp(76px, 8.8vw, 136px);
+      border-radius: 24%;
+      box-shadow: 0 16px 42px rgba(0, 230, 118, 0.24), 0 0 0 2px rgba(16, 185, 129, 0.34);
     }
     .center-icon { font-size: clamp(54px, 6.5vw, 120px); margin-bottom: 2vh; }
     .center-title { font-size: clamp(28px, 3.6vw, 68px); font-weight: 900; margin-bottom: 1.5vh; color: var(--card-text-primary); }
@@ -179,22 +205,45 @@
   </style>
 </head>
 <body>
-  <div class="tv-root" id="tv-root">
+  <div class="tv-root web-dark-bg" id="tv-root">
     <div class="topbar">
       <div class="brand-row">
+        <svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="24" fill="#0F172A"/>
+          <path fill="#10B981" d="M51,21 L57,21 L57,26 L51,26 Z"/>
+          <path fill="#00E676" d="M44,16 L64,16 A2,2 0 0,1 66,18 L66,20 A2,2 0 0,1 64,22 L44,22 A2,2 0 0,1 42,20 L42,18 A2,2 0 0,1 44,16 Z"/>
+          <path fill="#10B981" d="M33,27 L37,31 L33,35 L29,31 Z"/>
+          <path fill="#00E676" d="M25,25 L33,19 L37,23 L29,29 Z"/>
+          <path fill="#10B981" d="M75,27 L79,31 L75,35 L71,31 Z"/>
+          <path fill="#00E676" d="M75,19 L83,25 L79,29 L71,23 Z"/>
+          <path fill="#00E676" d="M54,26 A31,31 0 1,1 53.9,26 Z M54,32 A25,25 0 1,0 54.1,32 Z"/>
+          <path fill="#00E676" d="M57,41 L45,58 L54,58 L51,73 L63,56 L54,56 Z"/>
+        </svg>
         <div class="live-pill" id="live-pill">
           <span class="live-dot"></span>
           <span id="live-pill-text">LIVE</span>
         </div>
-        <div class="routine-title" id="routine-title">Timer de Alvar TV</div>
+        <div class="routine-title" id="routine-title">Timer de Alvar</div>
       </div>
     </div>
 
     <div class="state-screen visible" id="screen-idle">
       <div class="center-card">
-        <div class="center-icon">⏱️</div>
-        <div class="center-title" id="idle-title">TV Display Ready</div>
-        <div class="center-sub" id="idle-sub">Start a routine on your phone to see the live workout timer here.</div>
+        <div class="center-logo-wrap">
+          <svg class="center-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" aria-hidden="true">
+            <rect width="108" height="108" rx="24" fill="#0F172A"/>
+            <path fill="#10B981" d="M51,21 L57,21 L57,26 L51,26 Z"/>
+            <path fill="#00E676" d="M44,16 L64,16 A2,2 0 0,1 66,18 L66,20 A2,2 0 0,1 64,22 L44,22 A2,2 0 0,1 42,20 L42,18 A2,2 0 0,1 44,16 Z"/>
+            <path fill="#10B981" d="M33,27 L37,31 L33,35 L29,31 Z"/>
+            <path fill="#00E676" d="M25,25 L33,19 L37,23 L29,29 Z"/>
+            <path fill="#10B981" d="M75,27 L79,31 L75,35 L71,31 Z"/>
+            <path fill="#00E676" d="M75,19 L83,25 L79,29 L71,23 Z"/>
+            <path fill="#00E676" d="M54,26 A31,31 0 1,1 53.9,26 Z M54,32 A25,25 0 1,0 54.1,32 Z"/>
+            <path fill="#00E676" d="M57,41 L45,58 L54,58 L51,73 L63,56 L54,56 Z"/>
+          </svg>
+        </div>
+        <div class="center-title" id="idle-title">Pantalla TV Lista</div>
+        <div class="center-sub" id="idle-sub">Inicia una rutina en tu celular para ver el cronómetro en vivo aquí.</div>
       </div>
     </div>
 
@@ -255,9 +304,21 @@
 
     <div class="state-screen" id="screen-disconnected">
       <div class="center-card">
-        <div class="center-icon">📺</div>
-        <div class="center-title" id="disc-title">Session Ended</div>
-        <div class="center-sub" id="disc-sub">The workout timer disconnected from the phone.</div>
+        <div class="center-logo-wrap dimmed">
+          <svg class="center-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" aria-hidden="true">
+            <rect width="108" height="108" rx="24" fill="#0F172A"/>
+            <path fill="#10B981" d="M51,21 L57,21 L57,26 L51,26 Z"/>
+            <path fill="#00E676" d="M44,16 L64,16 A2,2 0 0,1 66,18 L66,20 A2,2 0 0,1 64,22 L44,22 A2,2 0 0,1 42,20 L42,18 A2,2 0 0,1 44,16 Z"/>
+            <path fill="#10B981" d="M33,27 L37,31 L33,35 L29,31 Z"/>
+            <path fill="#00E676" d="M25,25 L33,19 L37,23 L29,29 Z"/>
+            <path fill="#10B981" d="M75,27 L79,31 L75,35 L71,31 Z"/>
+            <path fill="#00E676" d="M75,19 L83,25 L79,29 L71,23 Z"/>
+            <path fill="#00E676" d="M54,26 A31,31 0 1,1 53.9,26 Z M54,32 A25,25 0 1,0 54.1,32 Z"/>
+            <path fill="#00E676" d="M57,41 L45,58 L54,58 L51,73 L63,56 L54,56 Z"/>
+          </svg>
+        </div>
+        <div class="center-title" id="disc-title">Transmisión finalizada</div>
+        <div class="center-sub" id="disc-sub">La sesión se desconectó desde el celular.</div>
       </div>
     </div>
   </div>
@@ -281,6 +342,7 @@
       let hasReceivedAudioCue = false;
 
       const elBody = document.body;
+      const elTvRoot = document.getElementById('tv-root');
       const elLivePill = document.getElementById('live-pill');
       const elLiveText = document.getElementById('live-pill-text');
       const elRoutineTitle = document.getElementById('routine-title');
@@ -532,11 +594,13 @@
         if (p.type === 'SESSION_ENDED') {
           animStatus = 'DISCONNECTED';
           stopActiveVoice();
-          document.getElementById('disc-title').textContent = p.disconnectedTitle || 'Session Ended';
+          document.getElementById('disc-title').textContent = p.disconnectedTitle || 'Transmisión finalizada';
           document.getElementById('disc-sub').textContent = p.disconnectedSubtitle || '';
+          elRoutineTitle.textContent = 'Timer de Alvar';
           elLivePill.classList.add('paused');
           elLiveText.textContent = 'OFF';
-          elBody.style.backgroundColor = '#0F1115';
+          elTvRoot.classList.add('web-dark-bg');
+          elBody.style.backgroundColor = '#0B0F17';
           showScreen(scDisconnected);
           return;
         }
@@ -552,7 +616,7 @@
         document.documentElement.style.setProperty('--card-text-muted', lightCard ? '#475569' : '#94A3B8');
         document.documentElement.style.setProperty('--border', lightCard ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.14)');
 
-        elRoutineTitle.textContent = p.routineName || p.appTitle || 'Timer de Alvar TV';
+        elRoutineTitle.textContent = p.routineName || p.appTitle || 'Timer de Alvar';
         handleSoundEvent(p.soundEvent);
         animStatus = p.status || 'IDLE';
 
@@ -567,14 +631,17 @@
         if (animStatus === 'IDLE') {
           document.getElementById('idle-title').textContent = p.idleTitle || '';
           document.getElementById('idle-sub').textContent = p.idleSubtitle || '';
-          elBody.style.backgroundColor = baseBg;
-          const lightMain = isLightHex(baseBg);
-          document.documentElement.style.setProperty('--text-primary', lightMain ? '#0F172A' : '#F8FAFC');
-          document.documentElement.style.setProperty('--text-muted', lightMain ? '#475569' : '#94A3B8');
+          elRoutineTitle.textContent = p.appTitle || 'Timer de Alvar';
+          elTvRoot.classList.add('web-dark-bg');
+          elBody.style.backgroundColor = '#0B0F17';
+          document.documentElement.style.setProperty('--text-primary', '#F8FAFC');
+          document.documentElement.style.setProperty('--text-muted', '#94A3B8');
           updateMediaSource('', false);
           showScreen(scIdle);
           return;
         }
+
+        elTvRoot.classList.remove('web-dark-bg');
 
         if (animStatus === 'COMPLETED') {
           document.getElementById('completed-title').textContent = p.completedTitle || '';
@@ -651,9 +718,16 @@
             const data = typeof customEvent.data === 'string' ? JSON.parse(customEvent.data) : customEvent.data;
             applyPayload(data);
             if (data && data.type === 'SESSION_ENDED') {
-              setTimeout(function() { try { context.stop(); } catch (e) {} }, 700);
+              setTimeout(function() { try { context.stop(); } catch (e) {} }, 120);
             }
           } catch (err) {}
+        });
+        context.addEventListener(cast.framework.system.EventType.SENDER_DISCONNECTED, function() {
+          try {
+            if (context.getSenders().length === 0) {
+              context.stop();
+            }
+          } catch (e) {}
         });
         const options = new cast.framework.CastReceiverOptions();
         options.disableIdleTimeout = true;
